@@ -21,4 +21,4 @@ npm run preview
 ```
 
 - Deploy: push ke GitHub > vercel.com > Import Project > Framework: Other > Deploy
-- Ganti nomor WA: js/main.js (WA). Ganti password admin: admin.html (PASS)
+- Ganti nomor WA: public/js/main.js (WA). Ganti password admin: admin.html (PASS)
