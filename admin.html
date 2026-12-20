@@ -17,4 +17,4 @@ document.getElementById("reqs").innerHTML=g("zdw_req").map(r=>`<div class="chalk
 document.getElementById("go").onclick=()=>{if(document.getElementById("pw").value===PASS){gate.hidden=true;panel.hidden=false;draw();setInterval(draw,3000)}};
 document.getElementById("rep").onsubmit=e=>{e.preventDefault();const c=g("zdw_chat"),t=rin.value.trim();if(!t)return;c.push({from:"admin",text:t,t:Date.now()});localStorage.setItem("zdw_chat",JSON.stringify(c));rin.value="";draw()};
 </script>
-</main><div id="site-footer"></div><script type="module" src="./js/main.js"></script></body></html>
+</main><div id="site-footer"></div><script src="/js/main.js"></script></body></html>
