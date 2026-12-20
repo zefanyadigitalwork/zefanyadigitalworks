@@ -1,0 +1,18 @@
+{
+  "name": "zefanya-digital-work",
+  "version": "1.0.0",
+  "description": "Website statis multi-halaman (HTML/CSS/JS).",
+  "main": "index.js",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "devDependencies": {
+    "vite": "^7.2.4"
+  }
+}

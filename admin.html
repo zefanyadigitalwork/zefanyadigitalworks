@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html lang="id">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Admin | Zefanya Digital Work</title><meta name="description" content="Panel admin.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=Figtree:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+<script>document.documentElement.dataset.theme=localStorage.getItem('zdw_theme')||(matchMedia('(prefers-color-scheme:dark)').matches?'dark':'light')</script></head>
+<body><div id="site-header"></div><main>
+
+<section class="hero"><div class="wrap"><h1>Panel admin</h1><div id="gate"><label>Password<input id="pw" type="password"></label><br><button id="go" class="btn main">Masuk</button></div>
+<div id="panel" hidden><h2>Chat</h2><div id="msgs2" class="chalk" style="max-height:300px;overflow:auto"></div><form id="rep" style="display:flex;max-width:none;margin-top:10px"><input id="rin" style="flex:1" placeholder="Balas sebagai admin"><button class="btn main">Balas</button></form>
+<h2 style="margin-top:30px">Request masuk</h2><div id="reqs"></div></div></div></section>
+<script>
+const PASS="ganti-password";const g=k=>JSON.parse(localStorage.getItem(k)||"[]");
+function draw(){const e=s=>String(s).replace(/</g,"&lt;");document.getElementById("msgs2").innerHTML=g("zdw_chat").map(m=>`<p><b>${m.from}:</b> ${e(m.text)}</p>`).join("")||"Belum ada chat.";
+document.getElementById("reqs").innerHTML=g("zdw_req").map(r=>`<div class="chalk" style="margin-bottom:10px"><b>${e(r.nama)}</b> (${e(r.kontak)}) - ${e(r.layanan)}<br>${e(r.detail)}</div>`).join("")||"Belum ada request."}
+document.getElementById("go").onclick=()=>{if(document.getElementById("pw").value===PASS){gate.hidden=true;panel.hidden=false;draw();setInterval(draw,3000)}};
+document.getElementById("rep").onsubmit=e=>{e.preventDefault();const c=g("zdw_chat"),t=rin.value.trim();if(!t)return;c.push({from:"admin",text:t,t:Date.now()});localStorage.setItem("zdw_chat",JSON.stringify(c));rin.value="";draw()};
+</script>
+</main><div id="site-footer"></div><script type="module" src="./js/main.js"></script></body></html>
