@@ -1,12 +1,13 @@
 const WA='6281234567890'; // GANTI dengan nomor WhatsApp Anda (format 62...)
 const PAGES=[['index.html','Beranda'],['layanan.html','Layanan'],['portofolio.html','Portofolio'],['request.html','Request'],['kontak.html','Kontak']];
+const PORTFOLIO_CATEGORIES=[['creative-design','Creative Design'],['multimedia','Multimedia'],['maintenance','Maintenance Laptop & PC'],['networking','Networking'],['developer','Developer'],['cctv','CCTV']];
 const $=(s,r=document)=>r.querySelector(s),LS=(k,d)=>{try{return JSON.parse(localStorage.getItem(k))??d}catch{return d}};
 // Tema gelap/terang
 const setTheme=t=>{document.documentElement.dataset.theme=t;localStorage.setItem('zdw_theme',t);const b=$('#themeBtn');if(b)b.textContent=t==='dark'?'☀ Terang':'☾ Gelap'};
 setTheme(localStorage.getItem('zdw_theme')||(matchMedia('(prefers-color-scheme:dark)').matches?'dark':'light'));
 // Header & Footer
 const cur=location.pathname.split('/').pop()||'index.html';
-$('#site-header').outerHTML=`<header><div class="wrap"><a class="logo" href="index.html">Zefanya Digital Work</a><nav aria-label="Menu utama">${PAGES.map(([h,n])=>`<a href="${h}"${h===cur?' aria-current="page"':''}>${n}</a>`).join('')}</nav><button id="themeBtn" aria-label="Ganti tema"></button></div></header>`;
+$('#site-header').outerHTML=`<header><div class="wrap"><a class="logo" href="index.html">Zefanya Digital Work</a><nav aria-label="Menu utama">${PAGES.map(([h,n])=>h==='portofolio.html'?`<details class="nav-dropdown"><summary>${n}</summary><div class="nav-dropdown-menu"><a href="${h}"${h===cur?' aria-current="page"':''}>Semua Portofolio</a>${PORTFOLIO_CATEGORIES.map(([slug,name])=>`<a href="${h}#${slug}">${name}</a>`).join('')}</div></details>`:`<a href="${h}"${h===cur?' aria-current="page"':''}>${n}</a>`).join('')}</nav><button id="themeBtn" aria-label="Ganti tema"></button></div></header>`;
 $('#site-footer').outerHTML=`<footer><div class="wrap"><div><h3>Zefanya Digital Work</h3><p>Desain kreatif, multimedia, dan layanan IT untuk usaha Anda.</p></div><div><h3>Halaman</h3>${PAGES.map(([h,n])=>`<a href="${h}">${n}</a><br>`).join('')}</div><div><h3>Hubungi</h3><p>WhatsApp: +${WA}<br>Email: halo@zefanya.example<br>Senin–Sabtu, 09.00–17.00</p></div></div><div class="wrap"><p>© ${new Date().getFullYear()} Zefanya Digital Work</p></div></footer>`;
 setTheme(document.documentElement.dataset.theme);
 $('#themeBtn').onclick=()=>setTheme(document.documentElement.dataset.theme==='dark'?'light':'dark');
@@ -26,6 +27,16 @@ function send(t){if(!t.trim())return;add('user',t);if(mode==='bot'){if(/admin/i.
 $('#chatForm').onsubmit=e=>{e.preventDefault();send($('#chIn').value);$('#chIn').value=''};
 document.querySelectorAll('.quick button').forEach(b=>b.onclick=()=>send(b.textContent));
 addEventListener('storage',()=>{chat=LS('zdw_chat',[]);render()});
+const portfolioItems=document.querySelectorAll('.portfolio-item');
+if(portfolioItems.length){
+ const showPortfolioCategory=()=>{
+  const selected=location.hash.slice(1);
+  const category=PORTFOLIO_CATEGORIES.some(([slug])=>slug===selected)?selected:'';
+  portfolioItems.forEach(item=>{item.hidden=Boolean(category)&&item.dataset.category!==category});
+ };
+ showPortfolioCategory();
+ addEventListener('hashchange',showPortfolioCategory);
+}
 // Form request
 const f=$('#reqForm');if(f)f.onsubmit=e=>{e.preventDefault();const d=Object.fromEntries(new FormData(f));d.t=Date.now();const r=LS('zdw_req',[]);r.push(d);localStorage.setItem('zdw_req',JSON.stringify(r));
  const txt=`Halo Zefanya Digital Work, saya ${d.nama}.%0ALayanan: ${d.layanan}%0AKontak: ${d.kontak}%0AKebutuhan: ${d.detail}`;

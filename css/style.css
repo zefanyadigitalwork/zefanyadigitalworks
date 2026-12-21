@@ -11,6 +11,14 @@ header .wrap{display:flex;align-items:center;gap:16px;min-height:64px;flex-wrap:
 .logo{font-size:2rem;text-decoration:none;margin:0;margin-right:auto}
 nav{display:flex;gap:4px;flex-wrap:wrap}nav a{padding:6px 12px;text-decoration:none;border-radius:6px}
 nav a:hover,nav a[aria-current]{background:var(--bg);box-shadow:inset 0 -3px var(--a1)}
+.nav-dropdown{position:relative}
+.nav-dropdown summary{list-style:none;padding:6px 12px;border-radius:6px;cursor:pointer}
+.nav-dropdown summary::-webkit-details-marker{display:none}
+.nav-dropdown summary:after{content:" ▾"}
+.nav-dropdown summary:hover,.nav-dropdown[open] summary{background:var(--bg);box-shadow:inset 0 -3px var(--a1)}
+.nav-dropdown-menu{position:absolute;top:100%;left:0;z-index:21;min-width:220px;padding:8px;display:none;gap:2px;background:var(--bg2);border:2px solid var(--line);border-radius:8px}
+.nav-dropdown[open] .nav-dropdown-menu,.nav-dropdown:hover .nav-dropdown-menu,.nav-dropdown:focus-within .nav-dropdown-menu{display:grid}
+.nav-dropdown-menu a{white-space:nowrap}
 button,.btn{font:inherit;cursor:pointer;color:var(--ink);background:none;border:2px solid var(--line);border-radius:8px 14px 10px 16px;padding:8px 16px;text-decoration:none;display:inline-block}
 .btn.main{background:var(--a1);color:#1d2a24;border-color:var(--a1);font-weight:700}
 button:hover,.btn:hover{transform:rotate(-1deg)}
@@ -20,6 +28,7 @@ section{padding:56px 0}.hero{padding:80px 0 56px}.hero p{max-width:560px;color:v
 .list{list-style:none;padding:0}.list li{padding:6px 0 6px 30px;position:relative}.list li:before{content:"✓";position:absolute;left:0;color:var(--a1);font-weight:700}
 .cat1{border-color:var(--a1)}.cat2{border-color:var(--a2)}.cat3{border-color:var(--a3)}
 .thumb{height:140px;border-radius:8px;margin-bottom:12px;background:repeating-linear-gradient(45deg,var(--bg2),var(--bg2) 10px,var(--bg) 10px,var(--bg) 20px);display:grid;place-items:center;color:var(--mute);font-family:Caveat;font-size:1.4rem}
+.portfolio-item[hidden]{display:none}
 form{display:grid;gap:14px;max-width:620px}label{display:grid;gap:4px;font-weight:600}
 input,select,textarea{font:inherit;color:var(--ink);background:var(--card);border:2px solid var(--line);border-radius:8px;padding:10px}
 footer{background:var(--bg2);border-top:2px dashed var(--line);padding:36px 0;margin-top:40px}
